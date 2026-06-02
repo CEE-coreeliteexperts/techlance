@@ -41,21 +41,21 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-border/40">
+    <footer className="bg-header text-header-foreground border-t border-header-border/40 rounded-t-[100px]">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Main Footer */}
         <div className="py-10 lg:py-14 grid grid-cols-2 md:grid-cols-5 gap-10 lg:gap-12">
           {/* Brand Column */}
           <div className="col-span-2">
             <div className="flex items-center mb-5">
-              <span className="text-xl font-bold tracking-tight text-foreground">
+              <span className="text-xl font-bold tracking-tight">
                 Tech
               </span>
               <span className="text-xl font-bold tracking-tight text-primary">
                 Lance
               </span>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mb-6">
+            <p className="text-sm text-header-muted leading-relaxed max-w-xs mb-6">
               Premium digital agency delivering enterprise-grade solutions for
               startups and Fortune 500 companies worldwide.
             </p>
@@ -64,7 +64,7 @@ export default function Footer() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm text-muted-foreground/60 hover:text-primary transition-colors duration-300"
+                  className="text-sm text-header-muted/80 hover:text-primary transition-colors duration-300"
                 >
                   {link.label}
                 </a>
@@ -75,7 +75,7 @@ export default function Footer() {
           {/* Link Columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-sm font-semibold text-foreground mb-4">
+              <h4 className="text-sm font-semibold mb-4">
                 {category}
               </h4>
               <ul className="space-y-2.5">
@@ -83,7 +83,7 @@ export default function Footer() {
                   <li key={link}>
                     <a
                       href="#"
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+                      className="text-sm text-header-muted hover:text-header-foreground transition-colors duration-300"
                     >
                       {link}
                     </a>
@@ -95,27 +95,27 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <Separator className="bg-border/30" />
+        <Separator className="bg-header-border/30" />
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground/60">
+          <p className="text-xs text-header-muted/70">
             {currentYear} TechLance. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a
               href="#"
-              className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-300"
+              className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
             >
               Privacy Policy
             </a>
             <a
               href="#"
-              className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-300"
+              className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
             >
               Terms of Service
             </a>
             <a
               href="#"
-              className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-300"
+              className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
             >
               Cookie Policy
             </a>
