@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Shield, Zap, Users } from 'lucide-react'
 
@@ -58,13 +59,13 @@ export default function About() {
                 variant="outline"
                 className="rounded-lg px-6 bg-primary hover:bg-primary/90 text-primary-foreground group transition-all duration-300"
               >
-                <a href="#process">
+                <Link href="/process">
                   Our Process
                   <ArrowRight
                     size={16}
                     className="ml-2 transition-transform duration-300 group-hover:translate-x-0.5"
                   />
-                </a>
+                </Link>
               </Button>
             </div>
           </motion.div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
 
@@ -66,13 +67,13 @@ export default function CTABanner() {
                 size="lg"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg px-8 h-12 text-base font-medium transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 group"
               >
-                <a href="mailto:hello@techlance.com">
+                <Link href="/contact">
                   Schedule a Call
                   <ArrowRight
                     size={18}
                     className="ml-2 transition-transform duration-300 group-hover:translate-x-0.5"
                   />
-                </a>
+                </Link>
               </Button>
               <Button
                 asChild
@@ -80,7 +81,7 @@ export default function CTABanner() {
                 size="lg"
                 className="rounded-lg px-8 h-12 text-base font-medium border-border/60 hover:bg-muted/50 transition-all duration-300"
               >
-                <a href="mailto:hello@techlance.com">hello@techlance.com</a>
+                <Link href="mailto:hello@techlance.com">hello@techlance.com</Link>
               </Button>
             </motion.div>
           </div>

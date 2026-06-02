@@ -1,34 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { Separator } from '@/components/ui/separator'
-
-const footerLinks = {
-  Services: [
-    'Web Development',
-    'Mobile Apps',
-    'Cloud Engineering',
-    'AI/ML Development',
-    'UI/UX Design',
-    'Digital Marketing',
-  ],
-  Company: [
-    'About Us',
-    'Our Process',
-    'Case Studies',
-    'Careers',
-    'Blog',
-    'Contact',
-  ],
-  Industries: [
-    'Fintech',
-    'Healthcare',
-    'SaaS',
-    'E-Commerce',
-    'Logistics',
-    'Education',
-  ],
-}
+import { footerLinks, legalLinks } from '@/lib/site-data'
 
 const socialLinks = [
   { label: 'LinkedIn', href: '#' },
@@ -47,14 +21,14 @@ export default function Footer() {
         <div className="py-10 lg:py-14 grid grid-cols-2 md:grid-cols-5 gap-10 lg:gap-12">
           {/* Brand Column */}
           <div className="col-span-2">
-            <div className="flex items-center mb-5">
+            <Link href="/" className="flex items-center mb-5">
               <span className="text-xl font-bold tracking-tight">
                 Tech
               </span>
               <span className="text-xl font-bold tracking-tight text-primary">
                 Lance
               </span>
-            </div>
+            </Link>
             <p className="text-sm text-header-muted leading-relaxed max-w-xs mb-6">
               Premium digital agency delivering enterprise-grade solutions for
               startups and Fortune 500 companies worldwide.
@@ -80,13 +54,13 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2.5">
                 {links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
                       className="text-sm text-header-muted hover:text-header-foreground transition-colors duration-300"
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -101,24 +75,15 @@ export default function Footer() {
             {currentYear} TechLance. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a
-              href="#"
-              className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#"
-              className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
-            >
-              Terms of Service
-            </a>
-            <a
-              href="#"
-              className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
-            >
-              Cookie Policy
-            </a>
+            {legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-xs text-header-muted/70 hover:text-header-muted transition-colors duration-300"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
